@@ -1,180 +1,111 @@
-import { Routes, Route, Link, useLocation, Navigate } from 'react-router-dom';
-import Documents from './pages/Documents';
-import Search from './pages/Search';
-import AdminDashboard from './pages/AdminDashboard';
-import Login from './pages/Login';
-import { AuthProvider, useAuth } from './context/AuthContext';
-import ProtectedRoute from './components/ProtectedRoute';
-import { 
-  Box, 
-  Drawer, 
-  List, 
-  ListItem, 
-  ListItemButton, 
-  ListItemIcon, 
-  ListItemText, 
-  Typography,
-  AppBar,
-  Toolbar,
-  IconButton,
-  Avatar,
-  Button
-} from '@mui/material';
-import {
-  FolderRounded,
-  SearchRounded,
-  NotificationsRounded,
-  AdminPanelSettingsRounded,
-  LogoutRounded
-} from '@mui/icons-material';
+import React, { Suspense, lazy } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { useAuth } from './context/AuthContext';
+import AppLayout from './components/layout/AppLayout';
 
-const DRAWER_WIDTH = 280;
+// Lazy load pages for performance
+const Login = lazy(() => import('./pages/Login'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Cases = lazy(() => import('./pages/Cases'));
+const CaseDetails = lazy(() => import('./pages/CaseDetails'));
+const Documents = lazy(() => import('./pages/Documents.jsx'));
+const Search = lazy(() => import('./pages/Search'));
 
-function Sidebar() {
+// Inline pages for smaller modules not yet built as separate files
+const AuditPage = lazy(() => import('./pages/AuditPage'));
+const IntegrityPage = lazy(() => import('./pages/IntegrityPage'));
+const FailuresPage = lazy(() => import('./pages/FailuresPage'));
+const AdminPage = lazy(() => import('./pages/AdminPage'));
+const ReviewQueuePage = lazy(() => import('./pages/ReviewQueuePage'));
+
+// Loading fallback
+function PageLoader() {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        height: '100%',
+        minHeight: '300px',
+        flexDirection: 'column',
+        gap: '12px',
+        color: 'var(--text-muted)',
+      }}
+    >
+      <div
+        style={{
+          width: '32px',
+          height: '32px',
+          border: '2px solid var(--border)',
+          borderTopColor: 'var(--primary)',
+          borderRadius: '50%',
+          animation: 'spin 0.7s linear infinite',
+        }}
+      />
+      <span style={{ fontSize: '12px', fontWeight: 500 }}>Loading...</span>
+    </div>
+  );
+}
+
+// Auth guard
+function RequireAuth({ children }: { children: React.ReactNode }) {
+  const { isAuthenticated } = useAuth();
   const location = useLocation();
-  const { user, logout } = useAuth();
-  
-  const menuItems = [
-    { title: 'Documents', path: '/documents', icon: <FolderRounded /> },
-    { title: 'Search', path: '/search', icon: <SearchRounded /> },
-  ];
 
-  if (user?.role === 'Admin') {
-    menuItems.push({ title: 'Admin Panel', path: '/admin', icon: <AdminPanelSettingsRounded /> });
+  if (!isAuthenticated) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  return (
-    <Box sx={{ width: DRAWER_WIDTH, flexShrink: 0 }}>
-      <Drawer
-        variant="permanent"
-        sx={{
-          '& .MuiDrawer-paper': {
-            width: DRAWER_WIDTH,
-            boxSizing: 'border-box',
-            borderRight: '1px dashed rgba(145, 158, 171, 0.24)',
-            backgroundColor: 'background.default',
-          },
-        }}
-      >
-        <Box sx={{ p: 3, display: 'flex', alignItems: 'center' }}>
-          <Box
-            component="img"
-            src="/vite.svg"
-            sx={{ width: 40, height: 40, mr: 2 }}
-          />
-          <Typography variant="h6" fontWeight="700" color="primary.main">
-            Secure DMS
-          </Typography>
-        </Box>
-        
-        <Box sx={{ px: 2, pb: 2 }}>
-          <Box sx={{ p: 2, borderRadius: 2, bgcolor: 'rgba(145, 158, 171, 0.12)', display: 'flex', alignItems: 'center', mb: 3 }}>
-            <Avatar sx={{ width: 40, height: 40, mr: 2 }} />
-            <Box>
-              <Typography variant="subtitle2" sx={{ overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 140 }}>
-                {user?.email.split('@')[0]}
-              </Typography>
-              <Typography variant="body2" color="text.secondary">{user?.role}</Typography>
-            </Box>
-          </Box>
-        </Box>
-
-        <List sx={{ px: 2, flexGrow: 1 }}>
-          {menuItems.map((item) => {
-            const active = location.pathname === item.path;
-            return (
-              <ListItem key={item.title} disablePadding sx={{ mb: 1 }}>
-                <ListItemButton
-                  component={Link}
-                  to={item.path}
-                  sx={{
-                    borderRadius: 2,
-                    color: active ? 'primary.main' : 'text.secondary',
-                    bgcolor: active ? 'rgba(0, 167, 111, 0.08)' : 'transparent',
-                    '&:hover': {
-                      bgcolor: active ? 'rgba(0, 167, 111, 0.16)' : 'rgba(145, 158, 171, 0.08)',
-                    }
-                  }}
-                >
-                  <ListItemIcon sx={{ color: 'inherit', minWidth: 40 }}>
-                    {item.icon}
-                  </ListItemIcon>
-                  <ListItemText 
-                    disableTypography
-                    primary={
-                      <Typography variant="body2" sx={{ fontWeight: active ? 600 : 500 }}>
-                        {item.title}
-                      </Typography>
-                    } 
-                  />
-                </ListItemButton>
-              </ListItem>
-            );
-          })}
-        </List>
-
-        <Box sx={{ p: 2 }}>
-          <Button 
-            fullWidth 
-            color="error" 
-            startIcon={<LogoutRounded />} 
-            onClick={logout}
-          >
-            Logout
-          </Button>
-        </Box>
-      </Drawer>
-    </Box>
-  );
+  return <>{children}</>;
 }
 
-function Topbar() {
-  return (
-    <AppBar position="fixed" sx={{ width: `calc(100% - ${DRAWER_WIDTH}px)`, ml: `${DRAWER_WIDTH}px` }}>
-      <Toolbar sx={{ justifyContent: 'flex-end', minHeight: 80 }}>
-        <IconButton sx={{ color: 'text.secondary' }}>
-          <SearchRounded />
-        </IconButton>
-        <IconButton sx={{ color: 'text.secondary', ml: 1 }}>
-          <NotificationsRounded />
-        </IconButton>
-        <Avatar sx={{ ml: 2, width: 40, height: 40 }} />
-      </Toolbar>
-    </AppBar>
-  );
+// Public-only guard (redirect if already logged in)
+function PublicOnly({ children }: { children: React.ReactNode }) {
+  const { isAuthenticated } = useAuth();
+  if (isAuthenticated) {
+    return <Navigate to="/" replace />;
+  }
+  return <>{children}</>;
 }
 
-function AuthenticatedLayout() {
+export default function App() {
   return (
-    <Box sx={{ display: 'flex', minHeight: '100vh' }}>
-      <Sidebar />
-      <Topbar />
-      <Box component="main" sx={{ flexGrow: 1, p: 3, pt: 12, bgcolor: '#ffffff' }}>
-        <Routes>
-          <Route element={<ProtectedRoute />}>
-            <Route path="/documents" element={<Documents />} />
-            <Route path="/search" element={<Search />} />
-          </Route>
-          
-          <Route element={<ProtectedRoute requiredRole="Admin" />}>
-            <Route path="/admin" element={<AdminDashboard />} />
-          </Route>
-        </Routes>
-      </Box>
-    </Box>
-  );
-}
-
-function App() {
-  return (
-    <AuthProvider>
+    <Suspense fallback={<PageLoader />}>
       <Routes>
-        <Route path="/" element={<Login />} />
-        <Route path="/login" element={<Navigate to="/" replace />} />
-        <Route path="/*" element={<AuthenticatedLayout />} />
+        {/* Public route */}
+        <Route
+          path="/login"
+          element={
+            <PublicOnly>
+              <Login />
+            </PublicOnly>
+          }
+        />
+
+        {/* Protected routes under AppLayout */}
+        <Route
+          element={
+            <RequireAuth>
+              <AppLayout />
+            </RequireAuth>
+          }
+        >
+          <Route index element={<Dashboard />} />
+          <Route path="cases" element={<Cases />} />
+          <Route path="cases/:caseId" element={<CaseDetails />} />
+          <Route path="documents" element={<Documents />} />
+          <Route path="search" element={<Search />} />
+          <Route path="audit" element={<AuditPage />} />
+          <Route path="integrity" element={<IntegrityPage />} />
+          <Route path="failures" element={<FailuresPage />} />
+          <Route path="admin" element={<AdminPage />} />
+          <Route path="review-queue" element={<ReviewQueuePage />} />
+        </Route>
+
+        {/* Catch-all redirect */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </AuthProvider>
+    </Suspense>
   );
 }
-
-export default App;

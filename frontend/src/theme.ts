@@ -57,16 +57,21 @@ export const theme = createTheme({
   },
   components: {
     MuiButton: {
+      variants: [
+        {
+          props: { variant: 'contained', color: 'primary' },
+          style: {
+            boxShadow: `0 8px 16px 0 ${alpha(primary.main, 0.24)}`,
+            '&:hover': {
+              boxShadow: 'none',
+            },
+          },
+        },
+      ],
       styleOverrides: {
         root: {
           borderRadius: 8,
           padding: '8px 16px',
-        },
-        containedPrimary: {
-          boxShadow: `0 8px 16px 0 ${alpha(primary.main, 0.24)}`,
-          '&:hover': {
-            boxShadow: 'none',
-          },
         },
       },
     },
