@@ -15,7 +15,6 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { getStoredDocuments } from '../../services/documentService';
 import { getStoredFailures } from '../../services/adminService';
-import { ROLES } from '../../constants';
 
 export default function Sidebar({ isOpen, onClose }) {
   const { currentUser, isSuperAdmin, isReviewer } = useAuth();
@@ -66,7 +65,7 @@ export default function Sidebar({ isOpen, onClose }) {
           className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
           onClick={onClose}
         >
-          <LayoutDashboard size={17} />
+          <LayoutDashboard size={16} />
           <span>Dashboard</span>
         </NavLink>
 
@@ -75,7 +74,7 @@ export default function Sidebar({ isOpen, onClose }) {
           className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
           onClick={onClose}
         >
-          <Briefcase size={17} />
+          <Briefcase size={16} />
           <span>Cases</span>
         </NavLink>
 
@@ -84,7 +83,7 @@ export default function Sidebar({ isOpen, onClose }) {
           className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
           onClick={onClose}
         >
-          <FileText size={17} />
+          <FileText size={16} />
           <span>Documents</span>
         </NavLink>
 
@@ -93,7 +92,7 @@ export default function Sidebar({ isOpen, onClose }) {
           className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
           onClick={onClose}
         >
-          <Search size={17} />
+          <Search size={16} />
           <span>Search</span>
         </NavLink>
 
@@ -104,14 +103,16 @@ export default function Sidebar({ isOpen, onClose }) {
             className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
             onClick={onClose}
           >
-            <CheckSquare size={17} />
+            <CheckSquare size={16} />
             <span>Review Queue</span>
-            {reviewCount > 0 && <span className="nav-item-badge warning">{reviewCount}</span>}
+            {reviewCount > 0 && (
+              <span className="nav-item-badge warning">{reviewCount}</span>
+            )}
           </NavLink>
         )}
 
-        <div className="nav-section-title" style={{ marginTop: '0.75rem' }}>
-          Security & Audit
+        <div className="nav-section-title" style={{ marginTop: '0.5rem' }}>
+          Security &amp; Audit
         </div>
 
         <NavLink
@@ -119,7 +120,7 @@ export default function Sidebar({ isOpen, onClose }) {
           className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
           onClick={onClose}
         >
-          <History size={17} />
+          <History size={16} />
           <span>Audit Timeline</span>
         </NavLink>
 
@@ -128,8 +129,8 @@ export default function Sidebar({ isOpen, onClose }) {
           className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
           onClick={onClose}
         >
-          <ShieldCheck size={17} />
-          <span>Integrity Verification</span>
+          <ShieldCheck size={16} />
+          <span>Integrity Check</span>
         </NavLink>
 
         <NavLink
@@ -137,15 +138,17 @@ export default function Sidebar({ isOpen, onClose }) {
           className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
           onClick={onClose}
         >
-          <AlertOctagon size={17} />
+          <AlertOctagon size={16} />
           <span>Processing Failures</span>
-          {failureCount > 0 && <span className="nav-item-badge danger">{failureCount}</span>}
+          {failureCount > 0 && (
+            <span className="nav-item-badge danger">{failureCount}</span>
+          )}
         </NavLink>
 
         {/* Administration (Admin only) */}
         {isSuperAdmin && (
           <>
-            <div className="nav-section-title" style={{ marginTop: '0.75rem' }}>
+            <div className="nav-section-title" style={{ marginTop: '0.5rem' }}>
               System Governance
             </div>
             <NavLink
@@ -153,20 +156,20 @@ export default function Sidebar({ isOpen, onClose }) {
               className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
               onClick={onClose}
             >
-              <Settings size={17} />
+              <Settings size={16} />
               <span>Administration</span>
             </NavLink>
           </>
         )}
       </nav>
 
-      {/* Footer / Tamper-Evident Verification Banner */}
+      {/* Footer / Security Seal Banner */}
       <div className="sidebar-footer">
         <div className="security-seal-tag">
-          <ShieldAlert size={13} />
-          <span>Cryptographic Vault</span>
+          <ShieldAlert size={12} />
+          <span>Cryptographic Vault Active</span>
         </div>
-        <div>SHA-256 Tamper-Evident Ledger Active • Internal Gov Network</div>
+        <div>SHA-256 Tamper-Evident Ledger • Internal Gov Network</div>
       </div>
     </aside>
   );

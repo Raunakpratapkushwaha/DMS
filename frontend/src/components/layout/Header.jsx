@@ -1,7 +1,7 @@
 import React from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { ROLE_LABELS } from '../../constants';
-import { LogOut, User, Menu, Shield } from 'lucide-react';
+import { LogOut, Menu, ShieldCheck } from 'lucide-react';
 import Button from '../common/Button';
 
 export default function Header({ onToggleSidebar }) {
@@ -21,25 +21,45 @@ export default function Header({ onToggleSidebar }) {
   return (
     <header className="app-header">
       <div className="header-left">
+        {/* Mobile sidebar toggle — CSS hides it on desktop */}
         <button
           type="button"
           className="btn btn-ghost btn-icon"
           onClick={onToggleSidebar}
-          style={{ display: 'none' }} // Visible on mobile via CSS media query
           id="mobile-sidebar-toggle"
           aria-label="Toggle navigation menu"
         >
           <Menu size={18} />
         </button>
+
+        {/* System label */}
         <div className="header-title-meta">
-          <span className="header-system-label">National Case & Evidence Records Registry</span>
+          <span className="header-system-label">
+            <ShieldCheck
+              size={12}
+              style={{ display: 'inline', verticalAlign: 'middle', marginRight: '4px' }}
+            />
+            National Case &amp; Evidence Records Registry
+          </span>
         </div>
       </div>
 
       <div className="header-right">
-        {/* Quick Persona Switcher for Testing/Demonstration */}
-        <div className="flex items-center gap-1" title="Switch between operational personas for role-based testing">
-          <span className="text-xs text-muted" style={{ fontWeight: 600 }}>
+        {/* Role / Persona Switcher for role-based testing */}
+        <div
+          className="flex items-center gap-2"
+          title="Switch between operational personas for role-based testing"
+        >
+          <span
+            style={{
+              fontSize: '0.6875rem',
+              fontWeight: 600,
+              color: 'var(--text-muted)',
+              textTransform: 'uppercase',
+              letterSpacing: '0.04em',
+              whiteSpace: 'nowrap',
+            }}
+          >
             Active Persona:
           </span>
           <select
@@ -56,7 +76,7 @@ export default function Header({ onToggleSidebar }) {
           </select>
         </div>
 
-        {/* Current User Identity */}
+        {/* Current User Identity Card */}
         {currentUser && (
           <div className="user-identity-card">
             <div className="user-avatar" title={`Badge ID: ${currentUser.badge}`}>
@@ -65,13 +85,13 @@ export default function Header({ onToggleSidebar }) {
             <div className="user-meta">
               <span className="user-name">{currentUser.name}</span>
               <span className="user-role-dept">
-                {currentUser.badge} • {currentUser.department}
+                {currentUser.badge} &bull; {currentUser.department}
               </span>
             </div>
           </div>
         )}
 
-        {/* Logout Action */}
+        {/* Sign out */}
         <Button
           variant="ghost"
           size="sm"
