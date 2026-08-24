@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config";
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -78,7 +79,7 @@ export default function SharedDocuments() {
   const fetchDocuments = async () => {
     try {
       setLoading(true);
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/shared`, {
+      const res = await fetch(`${API_BASE_URL}/documents/shared`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -117,7 +118,7 @@ export default function SharedDocuments() {
 
   const handleViewDetails = async (doc: any) => {
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${doc.id}`, {
+      const res = await fetch(`${API_BASE_URL}/documents/${doc.id}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -135,7 +136,7 @@ export default function SharedDocuments() {
   const fetchVersions = async (docId: string) => {
     setVersionsLoading(true);
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${docId}/versions`, {
+      const res = await fetch(`${API_BASE_URL}/documents/${docId}/versions`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) setVersions(await res.json());
@@ -149,7 +150,7 @@ export default function SharedDocuments() {
   const fetchAuditHistory = async (docId: string) => {
     setAuditLoading(true);
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${docId}/audit-history`, {
+      const res = await fetch(`${API_BASE_URL}/documents/${docId}/audit-history`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) setAuditLogs(await res.json());
@@ -165,7 +166,7 @@ export default function SharedDocuments() {
     setIntegrityError('');
     setIntegrityVerified(false);
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${selectedDoc.id}/verify-integrity`, {
+      const res = await fetch(`${API_BASE_URL}/documents/${selectedDoc.id}/verify-integrity`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -181,7 +182,7 @@ export default function SharedDocuments() {
   };
 
   const handleDownload = (docId: string, title: string) => {
-    fetch(`http://${window.location.hostname}:8000/documents/${docId}/download`, {
+    fetch(`${API_BASE_URL}/documents/${docId}/download`, {
       headers: { 'Authorization': `Bearer ${token}` }
     })
     .then(res => {
@@ -203,7 +204,7 @@ export default function SharedDocuments() {
   const handleVerifySignature = async (docId: string, versionId: string) => {
     setSigDetails(null);
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${docId}/versions/${versionId}/verify-signature`, { headers: { 'Authorization': `Bearer ${token}` } });
+      const res = await fetch(`${API_BASE_URL}/documents/${docId}/versions/${versionId}/verify-signature`, { headers: { 'Authorization': `Bearer ${token}` } });
       const data = await res.json();
       setSigDetails(data);
       setOpenSigModal(true);
@@ -337,7 +338,7 @@ export default function SharedDocuments() {
                         </Tooltip>
                         {canDownload && (
                           <Tooltip title="Download PDF">
-                            <IconButton color="primary" onClick={() => window.open(`http://${window.location.hostname}:8000/documents/${doc.id}/download?token=${token}`, '_blank')}>
+                            <IconButton color="primary" onClick={() => window.open(`${API_BASE_URL}/documents/${doc.id}/download?token=${token}`, '_blank')}>
                               <DownloadRounded />
                             </IconButton>
                           </Tooltip>

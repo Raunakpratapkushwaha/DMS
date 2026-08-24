@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config";
 import { useState, useEffect } from 'react';
 import {
   Box, Card, Typography, Tabs, Tab, Table, TableBody, TableCell,
@@ -126,8 +127,8 @@ export default function AdminDashboard() {
     setLoading(true);
     try {
       const url = searchQuery
-        ? `http://${window.location.hostname}:8000/admin/users?search=${encodeURIComponent(searchQuery)}`
-        : `http://${window.location.hostname}:8000/admin/users`;
+        ? `${API_BASE_URL}/admin/users?search=${encodeURIComponent(searchQuery)}`
+        : `${API_BASE_URL}/admin/users`;
       const res = await fetch(url, { headers: { 'Authorization': `Bearer ${token}` } });
       if (res.ok) setUsers(await res.json());
     } finally { setLoading(false); }
@@ -136,7 +137,7 @@ export default function AdminDashboard() {
   const fetchCases = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/admin/cases`, { headers: { 'Authorization': `Bearer ${token}` } });
+      const res = await fetch(`${API_BASE_URL}/admin/cases`, { headers: { 'Authorization': `Bearer ${token}` } });
       if (res.ok) setCases(await res.json());
     } finally { setLoading(false); }
   };
@@ -146,7 +147,7 @@ export default function AdminDashboard() {
     try {
       const params = new URLSearchParams();
       if (action && action !== 'ALL') params.set('action', action);
-      const res = await fetch(`http://${window.location.hostname}:8000/admin/audit-logs?${params}`, { headers: { 'Authorization': `Bearer ${token}` } });
+      const res = await fetch(`${API_BASE_URL}/admin/audit-logs?${params}`, { headers: { 'Authorization': `Bearer ${token}` } });
       if (res.ok) setAuditData(await res.json());
     } finally { setLoading(false); }
   };
@@ -155,7 +156,7 @@ export default function AdminDashboard() {
     setVerifyingChain(true);
     setChainStatus(null);
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/admin/audit-logs/verify-chain`, { headers: { 'Authorization': `Bearer ${token}` } });
+      const res = await fetch(`${API_BASE_URL}/admin/audit-logs/verify-chain`, { headers: { 'Authorization': `Bearer ${token}` } });
       const data = await res.json();
       setChainStatus(data);
     } catch (e) {
@@ -189,7 +190,7 @@ export default function AdminDashboard() {
         department: newUserForm.department,
         clearance_level: String(newUserForm.clearance_level)
       });
-      const res = await fetch(`http://${window.location.hostname}:8000/auth/signup?${queryParams}`, { method: 'POST' });
+      const res = await fetch(`${API_BASE_URL}/auth/signup?${queryParams}`, { method: 'POST' });
       if (res.ok) {
         setOpenAddUser(false);
         setNewUserForm({ email: '', password: '', full_name: '', role: 'Investigating Officer', department: 'General', clearance_level: 1 });
@@ -208,7 +209,7 @@ export default function AdminDashboard() {
     try {
       const payload: any = { ...editUserForm };
       if (!payload.password) delete payload.password;
-      const res = await fetch(`http://${window.location.hostname}:8000/admin/users/${editingUserId}`, {
+      const res = await fetch(`${API_BASE_URL}/admin/users/${editingUserId}`, {
         method: 'PATCH', headers, body: JSON.stringify(payload)
       });
       if (res.ok) {
@@ -226,8 +227,8 @@ export default function AdminDashboard() {
     setIsDeleting(true);
     try {
       const url = deleteConfirm.type === 'user'
-        ? `http://${window.location.hostname}:8000/admin/users/${deleteConfirm.id}`
-        : `http://${window.location.hostname}:8000/admin/cases/${deleteConfirm.id}`;
+        ? `${API_BASE_URL}/admin/users/${deleteConfirm.id}`
+        : `${API_BASE_URL}/admin/cases/${deleteConfirm.id}`;
       const res = await fetch(url, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } });
       if (res.ok) {
         deleteConfirm.type === 'user' ? fetchUsers() : fetchCases();
@@ -243,7 +244,7 @@ export default function AdminDashboard() {
 
   const handleToggleUserStatus = async (user: any) => {
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/admin/users/${user.id}`, {
+      const res = await fetch(`${API_BASE_URL}/admin/users/${user.id}`, {
         method: 'PATCH', headers,
         body: JSON.stringify({ is_active: !user.is_active })
       });
@@ -260,7 +261,7 @@ export default function AdminDashboard() {
     if (!selectedCaseForAssign || !selectedOfficerId) return;
     setAssigningOfficer(true);
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/cases/${selectedCaseForAssign.id}/reassign`, {
+      const res = await fetch(`${API_BASE_URL}/cases/${selectedCaseForAssign.id}/reassign`, {
         method: 'PATCH', headers, body: JSON.stringify({ officer_id: selectedOfficerId })
       });
       if (res.ok) { setOpenAssignModal(false); fetchCases(); }

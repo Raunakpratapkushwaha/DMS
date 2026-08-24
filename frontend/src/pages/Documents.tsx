@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config";
 import { useState, useEffect, useRef } from 'react';
 import { 
   Box, 
@@ -121,7 +122,7 @@ export default function Documents() {
 
   const fetchCases = async () => {
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/cases`, {
+      const res = await fetch(`${API_BASE_URL}/cases`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -140,7 +141,7 @@ export default function Documents() {
     if (!selectedDoc || !versionToSign || !signPassword) return;
     setSigning(true);
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${selectedDoc.id}/versions/${versionToSign}/sign`, {
+      const res = await fetch(`${API_BASE_URL}/documents/${selectedDoc.id}/versions/${versionToSign}/sign`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ password: signPassword })
@@ -164,7 +165,7 @@ export default function Documents() {
   const handleVerifySignature = async (docId: string, versionId: string) => {
     setSigDetails(null);
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${docId}/versions/${versionId}/verify-signature`, { headers: { 'Authorization': `Bearer ${token}` } });
+      const res = await fetch(`${API_BASE_URL}/documents/${docId}/versions/${versionId}/verify-signature`, { headers: { 'Authorization': `Bearer ${token}` } });
       const data = await res.json();
       setSigDetails(data);
       setOpenSigModal(true);
@@ -177,7 +178,7 @@ export default function Documents() {
   const fetchDocuments = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/documents`, {
+      const res = await fetch(`${API_BASE_URL}/documents`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -211,7 +212,7 @@ export default function Documents() {
 
   useEffect(() => {
     if (reviewerSearch.length > 1) {
-      fetch(`http://${window.location.hostname}:8000/auth/search?q=${reviewerSearch}`, {
+      fetch(`${API_BASE_URL}/auth/search?q=${reviewerSearch}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       })
       .then(res => res.json())
@@ -226,7 +227,7 @@ export default function Documents() {
     if (hasProcessing) {
       pollIntervalRef.current = setInterval(async () => {
         try {
-          const res = await fetch(`http://${window.location.hostname}:8000/documents`, {
+          const res = await fetch(`${API_BASE_URL}/documents`, {
             headers: { 'Authorization': `Bearer ${token}` }
           });
           if (res.ok) {
@@ -252,7 +253,7 @@ export default function Documents() {
     if (!newCaseNumber) return;
     setCreatingCase(true);
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/cases`, {
+      const res = await fetch(`${API_BASE_URL}/cases`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -285,7 +286,7 @@ export default function Documents() {
     setUpdatingCaseStatus(true);
     setCaseStatusError('');
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/cases/${caseId}/status`, {
+      const res = await fetch(`${API_BASE_URL}/cases/${caseId}/status`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -327,7 +328,7 @@ export default function Documents() {
         formData.append('reviewer_id', reviewerId);
       }
       
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/upload`, {
+      const res = await fetch(`${API_BASE_URL}/documents/upload`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` },
         body: formData
@@ -358,7 +359,7 @@ export default function Documents() {
     setIntegrityVerified(false);
     setIntegrityError('');
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${docId}`, {
+      const res = await fetch(`${API_BASE_URL}/documents/${docId}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -376,7 +377,7 @@ export default function Documents() {
   const fetchVersions = async (docId: string) => {
     setVersionsLoading(true);
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${docId}/versions`, {
+      const res = await fetch(`${API_BASE_URL}/documents/${docId}/versions`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -392,7 +393,7 @@ export default function Documents() {
   const fetchAuditHistory = async (docId: string) => {
     setAuditLoading(true);
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${docId}/audit-history`, {
+      const res = await fetch(`${API_BASE_URL}/documents/${docId}/audit-history`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -408,7 +409,7 @@ export default function Documents() {
   const handleUpdateStatus = async (status: string, reason?: string, reviewer_id?: string) => {
     if (!selectedDoc) return;
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${selectedDoc.id}/status`, {
+      const res = await fetch(`${API_BASE_URL}/documents/${selectedDoc.id}/status`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -434,7 +435,7 @@ export default function Documents() {
     setIntegrityError('');
     setIntegrityVerified(false);
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${selectedDoc.id}/verify-integrity`, {
+      const res = await fetch(`${API_BASE_URL}/documents/${selectedDoc.id}/verify-integrity`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -455,7 +456,7 @@ export default function Documents() {
     if (!selectedDoc) return;
     if (!window.confirm('Are you sure you want to restore this version? This will create a new current version from the selected past version.')) return;
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${selectedDoc.id}/versions/${versionId}/restore`, {
+      const res = await fetch(`${API_BASE_URL}/documents/${selectedDoc.id}/versions/${versionId}/restore`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -474,7 +475,7 @@ export default function Documents() {
 
   const handleRetryProcessing = async (docId: string) => {
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${docId}/retry`, {
+      const res = await fetch(`${API_BASE_URL}/documents/${docId}/retry`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -500,7 +501,7 @@ export default function Documents() {
       const formData = new FormData();
       formData.append('file', file);
       
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${selectedDoc.id}/versions`, {
+      const res = await fetch(`${API_BASE_URL}/documents/${selectedDoc.id}/versions`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` },
         body: formData
@@ -522,7 +523,7 @@ export default function Documents() {
   };
 
   const handleDownload = (docId: string, title: string) => {
-    fetch(`http://${window.location.hostname}:8000/documents/${docId}/download`, {
+    fetch(`${API_BASE_URL}/documents/${docId}/download`, {
       headers: { 'Authorization': `Bearer ${token}` }
     })
     .then(res => {

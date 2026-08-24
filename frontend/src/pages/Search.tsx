@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config";
 import { useState, useEffect } from 'react';
 import { 
   Box, 
@@ -68,7 +69,7 @@ export default function Search() {
       if (query.trim().length >= 2) {
         setLoading(true);
         try {
-          const res = await fetch(`http://${window.location.hostname}:8000/search/documents?query=${encodeURIComponent(query.trim())}`, {
+          const res = await fetch(`${API_BASE_URL}/search/documents?query=${encodeURIComponent(query.trim())}`, {
             headers: { 'Authorization': `Bearer ${token}` }
           });
           if (res.ok) {
@@ -90,7 +91,7 @@ export default function Search() {
   const fetchVersions = async (docId: string) => {
     setVersionsLoading(true);
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${docId}/versions`, {
+      const res = await fetch(`${API_BASE_URL}/documents/${docId}/versions`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -106,7 +107,7 @@ export default function Search() {
   const fetchAuditHistory = async (docId: string) => {
     setAuditLoading(true);
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${docId}/audit-history`, {
+      const res = await fetch(`${API_BASE_URL}/documents/${docId}/audit-history`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -124,7 +125,7 @@ export default function Search() {
     setIntegrityResult(null);
     setFile(null);
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${docId}`, {
+      const res = await fetch(`${API_BASE_URL}/documents/${docId}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -144,7 +145,7 @@ export default function Search() {
     setVerifyingIntegrity(true);
     setIntegrityResult(null);
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${selectedDoc.id}/verify-integrity`, {
+      const res = await fetch(`${API_BASE_URL}/documents/${selectedDoc.id}/verify-integrity`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -168,7 +169,7 @@ export default function Search() {
     if (!selectedDoc) return;
     if (!window.confirm('Are you sure you want to restore this version? This will create a new current version from the selected past version.')) return;
     try {
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${selectedDoc.id}/versions/${versionId}/restore`, {
+      const res = await fetch(`${API_BASE_URL}/documents/${selectedDoc.id}/versions/${versionId}/restore`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -194,7 +195,7 @@ export default function Search() {
       const formData = new FormData();
       formData.append('file', file);
       
-      const res = await fetch(`http://${window.location.hostname}:8000/documents/${selectedDoc.id}/versions`, {
+      const res = await fetch(`${API_BASE_URL}/documents/${selectedDoc.id}/versions`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` },
         body: formData
@@ -216,7 +217,7 @@ export default function Search() {
   };
 
   const handleDownload = (docId: string, title: string) => {
-    fetch(`http://${window.location.hostname}:8000/documents/${docId}/download`, {
+    fetch(`${API_BASE_URL}/documents/${docId}/download`, {
       headers: { 'Authorization': `Bearer ${token}` }
     })
     .then(res => {

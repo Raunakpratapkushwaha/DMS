@@ -72,10 +72,17 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# Allow CORS for local Vite development
+# Allow CORS for local Vite development and Production Frontend
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=".*",
+    allow_origins=[
+        "http://localhost:5173", 
+        "http://localhost:5137", 
+        "http://127.0.0.1:5173", 
+        "http://127.0.0.1:5137",
+        "https://dms-seven-phi.vercel.app",
+        os.getenv("FRONTEND_URL", "http://localhost:5173")
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
