@@ -502,7 +502,7 @@ export default function AdminDashboard() {
             {/* Filter */}
             <Box sx={{ display: 'flex', gap: 1.5, mb: 2, flexWrap: 'wrap', alignItems: 'center' }}>
               <Typography variant="subtitle2">Filter by action:</Typography>
-              {['ALL', 'VIEW', 'DOWNLOAD', 'UPLOAD', 'LOGIN', 'SHARE', 'PASSWORD_CHANGE', 'DOCUMENT_SIGNED', 'SIGNATURE_VERIFIED', 'SIGNATURE_VERIFICATION_FAILED', 'SIGNATURE_ATTEMPT_FAILED', 'UNAUTHORIZED_ACCESS_ATTEMPT', 'USER_DEACTIVATED'].map((a) => (
+              {['ALL', 'VIEW', 'DOWNLOAD', 'UPLOAD', 'LOGIN', 'SHARE', 'PASSWORD CHANGE', 'DOCUMENT SIGNED', 'SIGNATURE VERIFIED', 'SIGNATURE VERIFICATION FAILED', 'SIGNATURE ATTEMPT FAILED', 'UNAUTHORIZED ACCESS ATTEMPT', 'USER DEACTIVATED'].map((a) => (
                 <Chip
                   key={a}
                   label={a}
