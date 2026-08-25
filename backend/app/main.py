@@ -72,16 +72,16 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# Allow CORS for local Vite development and Production Frontend
+# Allows multiple production URLs separated by commas in the environment variable
+production_origins = os.getenv("FRONTEND_URL", "https://dms911.netlify.app").split(",")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
         "http://localhost:5137",
         "http://127.0.0.1:5137",
-        "https://dms-bay-five.vercel.app",
-        os.getenv("FRONTEND_URL", "http://localhost:5173"),
-    ],
+    ] + [url.strip() for url in production_origins if url.strip()],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
