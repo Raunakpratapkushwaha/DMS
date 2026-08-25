@@ -80,7 +80,7 @@ app.add_middleware(
         "http://localhost:5137", 
         "http://127.0.0.1:5173", 
         "http://127.0.0.1:5137",
-        "https://dms-seven-phi.vercel.app",
+        "https://dms-bay-five.vercel.app",
         os.getenv("FRONTEND_URL", "http://localhost:5173")
     ],
     allow_credentials=True,
