@@ -17,7 +17,7 @@ async def lifespan(app: FastAPI):
     # 1. Ensure storage folders exist
     ensure_storage_ready()
 
-    # 2. Auto-create database tables
+    
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 
