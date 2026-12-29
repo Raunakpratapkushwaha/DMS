@@ -2,8 +2,6 @@
 
 The Secure Digital Document Management System (SDMS) is a robust, end-to-end platform designed specifically for the rigorous lifecycles of sensitive legal, investigative, and law-enforcement documents. Built on a zero-trust architectural philosophy, it guarantees evidentiary integrity through cryptographic hashing, immutability through chained audit logs, and confidentiality through multi-layered hierarchical clearance controls. 
 
-At its core, this prototype is a React and FastAPI application backed by PostgreSQL and Supabase, featuring integrated OCR, local LLM metadata extraction, and PKI digital signatures.
-
 
 # 1. Problem Statement
 
