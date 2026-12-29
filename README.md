@@ -4,7 +4,6 @@ The Secure Digital Document Management System (SDMS) is a robust, end-to-end pla
 
 At its core, this prototype is a React and FastAPI application backed by PostgreSQL and Supabase, featuring integrated OCR, local LLM metadata extraction, and PKI digital signatures.
 
----
 
 # 1. Problem Statement
 
