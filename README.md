@@ -51,7 +51,7 @@ Features do not exist in isolation. For example, a search query does not just re
 
 # 3. What We Have Built
 
-We have built a fully functional prototype. The following 14 major features are genuinely implemented and verifiable in the repository source code.
+We have built a fully functional prototype. The following 14 critical features are genuinely implemented and verifiable in the repository source code.
 
 ## Feature 1 — Multi-layered Role-Based Access Control (RBAC) & Clearance Hierarchy
 
